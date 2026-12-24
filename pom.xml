@@ -27,15 +27,42 @@
 		<main.class>com.boaglio.analisaFII.AnalisaFundosImobiliarios</main.class>
 		<java.version>17</java.version>
 		<junit.jupiter.version>5.4.2</junit.jupiter.version>
-		<jsoup.version>1.13.1</jsoup.version>
+		<jsoup.version>1.24.1</jsoup.version>
 		<maven.compiler.plugin.version>3.10.1</maven.compiler.plugin.version>
 		<maven.jar.plugin.version>3.1.1</maven.jar.plugin.version>
 		<maven.surefire.plugin.version>2.22.1</maven.surefire.plugin.version>
 		<maven.exec.plugin.version>3.0.0</maven.exec.plugin.version>
-		<selenium.java.version>4.11.0</selenium.java.version>
-		<webdrivermanager.version>5.5.2</webdrivermanager.version>
+		<selenium.java.version>4.55.0</selenium.java.version>
+		<webdrivermanager.version>6.4.1</webdrivermanager.version>
 	</properties>
 
+	<!-- Security fixes newer than the versions WebDriverManager brings -->
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>com.fasterxml.jackson</groupId>
+				<artifactId>jackson-bom</artifactId>
+				<version>2.21.10</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.httpcomponents.client5</groupId>
+				<artifactId>httpclient5</artifactId>
+				<version>5.6.6</version>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.httpcomponents.core5</groupId>
+				<artifactId>httpcore5</artifactId>
+				<version>5.4.4</version>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.httpcomponents.core5</groupId>
+				<artifactId>httpcore5-h2</artifactId>
+				<version>5.4.4</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
 	<dependencies>
 		<dependency>
 			<groupId>org.jsoup</groupId>
